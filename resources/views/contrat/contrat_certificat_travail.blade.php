@@ -41,7 +41,7 @@
                 <br/>
                 <br/>
 
-                Monsieur <b style="color: black; font-size: 15px"><?= $travailleur->nom.' '.$travailleur->prenom.''.$travailleur->prenom_suite ?></b><br>
+                Monsieur <b style="color: black; font-size: 15px"><?= $travailleur->nom.' '.$travailleur->prenoms_complets ?></b><br>
                 Matricule : <b style="color: black; font-size: 15px"><?= $travailleur->matricule ?></b> <br>
                 N°CNPS : <b style="color: black; font-size: 15px"><?= $travailleur->numero_securite ?></b> <br>
                 <?php $tabDateDebut = explode("-", $travailleur->date_debut_contrat); ?>
@@ -51,7 +51,7 @@
                 En qualité	: @if($travailleur->fonction_entrepriseid) <b>{{ $fonction = optional(\App\Fonction::where('id', $travailleur->fonction_entrepriseid )->first())->label }}</b>@endif <br>
                 Catégorie 	: {{ $categorie = optional(\App\Categories::where('id', $travailleur->categorieid )->first())->label }}<br><br>
 
-                Monsieur <b><?= strtoupper($travailleur->nom).' '.strtoupper($travailleur->prenom).''.strtoupper($travailleur->prenom_suite) ?></b> quitte notre entreprise ce jour libre de tout engagement.<br><br>
+                Monsieur <b><?= strtoupper($travailleur->nom).' '.strtoupper($travailleur->prenoms_complets) ?></b> quitte notre entreprise ce jour libre de tout engagement.<br><br>
 
                 Le présent Certificat est délivré pour servir et valoir ce que de droit.<br><br><br><br>
 

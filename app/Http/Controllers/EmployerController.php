@@ -404,22 +404,13 @@ class EmployerController extends Controller
         {
             $morceau = $matricule === null ? 'E' : substr($matricule, 0, 1); // stagiaire : règles des embauchés
 
-            $nbre_car = strlen($request->prenom);
-            $prenom_un = substr(strtoupper($request->prenom), 0, 19);
-            $prenom_deux = substr(strtoupper($request->prenom), 19, $nbre_car);
-            //dd($request->prenom.'----'.$prenom_un.'--'.$prenom_deux);
             $tabDate = explode("-", date('Y-m-d'));
             $travail = new Travailleur();
             $travail->matricule = $matricule;
             $travail->civilite = NULL;
             $travail->nom = strtoupper($request->nom);
-            $travail->prenom = $prenom_un;
-
-            if ($prenom_deux == false) {
-                $travail->prenom_suite = null;
-            } else {
-                $travail->prenom_suite = $prenom_deux;
-            }
+            $travail->prenom = strtoupper(trim($request->prenom));
+            $travail->prenom_suite = null;
 
             $travail->date_naissance = $request->datenaissance;
             $travail->numero_securite = Null;
@@ -714,21 +705,11 @@ class EmployerController extends Controller
         //$datefincontrat = date( "Y-m-d", strtotime( "$request->dateembauche +330 day" ) );
         $morceau = $nouveauMatricule ? substr($nouveauMatricule, 0, 1) : 'E';
 
-        // prenoms pr sage
-        $nbre_car = strlen($request->prenom);
-        $prenom_un = substr(strtoupper($request->prenom), 0, 19);
-        $prenom_deux = substr(strtoupper($request->prenom), 19, $nbre_car);
-
         $travail->matricule = $nouveauMatricule;
         $travail->civilite = $request->civilite;
         $travail->nom = strtoupper($request->nom);
-        $travail->prenom = $prenom_un;
-
-        if ($prenom_deux == false) {
-            $travail->prenom_suite = null;
-        } else {
-            $travail->prenom_suite = $prenom_deux;
-        }
+        $travail->prenom = strtoupper(trim($request->prenom));
+        $travail->prenom_suite = null;
 
         $travail->date_naissance = $request->datenaissance;
         $travail->numero_securite = $request->numero_securite;
@@ -864,17 +845,12 @@ class EmployerController extends Controller
         $chaine = $request->matricule;
         $morceau = substr($chaine, 0, 1);
 
-        // prenoms pr sage
-        $nbre_car = strlen($request->prenom);
-        $prenom_un = substr(strtoupper($request->prenom), 0, 19);
-        $prenom_deux = substr(strtoupper($request->prenom), 19, $nbre_car);
-
         $travail = Travailleur::find($id);
         $travail->matricule = $request->matricule;
         $travail->civilite = $request->civilite;
         $travail->nom = $request->nom;
-        $travail->prenom = $prenom_un;
-        $travail->prenom_suite = $prenom_deux;
+        $travail->prenom = strtoupper(trim($request->prenom));
+        $travail->prenom_suite = null;
         $travail->date_naissance = $request->datenaissance;
         $travail->numero_securite = $request->numero_securite;
         $travail->date_debut_contrat = $request->dateembauche;
