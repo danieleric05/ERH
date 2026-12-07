@@ -158,8 +158,8 @@ class TravailleurImport
             // Identité
             $travailleur->civilite = trim($row['CIVILITE'] ?? $row['Civilité'] ?? 'M');
             $travailleur->nom = $nom;
-            $travailleur->prenom = trim($row['PRENOM'] ?? $row['Prénom'] ?? '');
-            $travailleur->prenom_suite = trim($row['PRENOM_SUITE'] ?? '');
+            $travailleur->prenom = trim(($row['PRENOM'] ?? $row['Prénom'] ?? '') . ' ' . ($row['PRENOM_SUITE'] ?? ''));
+            $travailleur->prenom_suite = null;
 
             // Dates
             $travailleur->date_naissance = $this->parseDate($row['DATE_NAISSANCE'] ?? $row['Date Naissance'] ?? null);

@@ -174,9 +174,8 @@ class TravailleurSageImport
 
         $prenoms = trim($row['Prenom'] ?? '');
         if ($prenoms !== '') {
-            $prenomParts = explode(' ', $prenoms, 2);
-            $travailleur->prenom = strtoupper($prenomParts[0]);
-            $travailleur->prenom_suite = isset($prenomParts[1]) ? strtoupper($prenomParts[1]) : null;
+            $travailleur->prenom = strtoupper($prenoms);
+            $travailleur->prenom_suite = null;
         }
 
         $dateNaissance = $this->parseDate($row['Date de naissance'] ?? null);

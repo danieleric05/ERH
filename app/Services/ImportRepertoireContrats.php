@@ -232,8 +232,8 @@ class ImportRepertoireContrats
             $t->matricule = $matricule;
             $prenoms = strtoupper($l['prenoms']);
             $t->nom = strtoupper($l['nom']);
-            $t->prenom = mb_substr($prenoms, 0, 19);
-            $t->prenom_suite = mb_strlen($prenoms) > 19 ? mb_substr($prenoms, 19) : null;
+            $t->prenom = $prenoms;
+            $t->prenom_suite = null;
             foreach ($identite + $contrat as $champ => $v) {
                 $t->$champ = $v;
             }
@@ -486,7 +486,7 @@ class ImportRepertoireContrats
         $naissance = $this->date($l['naissance'] ?? null);
         $candidats = [];
         foreach ($this->parNom[$nom] ?? [] as $t) {
-            $p = self::norm($t->prenom . $t->prenom_suite);
+            $p = self::norm($t->prenoms_complets);
             if ($p === $prenoms || str_starts_with($p, $prenoms) || str_starts_with($prenoms, $p)) {
                 if ($naissance && $t->date_naissance && $t->date_naissance !== $naissance) {
                     continue;

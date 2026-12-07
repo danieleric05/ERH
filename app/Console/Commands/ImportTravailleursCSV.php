@@ -210,9 +210,8 @@ class ImportTravailleursCSV extends Command
 
         // Gérer prénom (peut être dans PRENOMS)
         $prenoms = trim($row['PRENOMS'] ?? '');
-        $prenomParts = explode(' ', $prenoms, 2);
-        $travailleur->prenom = strtoupper($prenomParts[0] ?? '');
-        $travailleur->prenom_suite = isset($prenomParts[1]) ? strtoupper($prenomParts[1]) : null;
+        $travailleur->prenom = strtoupper($prenoms);
+        $travailleur->prenom_suite = null;
 
         // Date de naissance
         $dateNaissance = $this->parseDate($row['DateNaissance'] ?? '');

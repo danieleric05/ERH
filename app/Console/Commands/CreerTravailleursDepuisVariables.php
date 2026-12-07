@@ -89,8 +89,6 @@ class CreerTravailleursDepuisVariables extends Command
             $etape = $encorePresent ? 2 : 3;
             $encorePresent ? $actifs++ : $partis++;
 
-            $prenom = mb_substr($f['prenom'], 0, 19);
-            $suite = mb_substr($f['prenom'], 19);
             $fmt = fn ($o) => Carbon::create(intdiv($o, 100), $o % 100, 1)->format('m/Y');
             $rapport[] = [$matricule, $f['nom'], $f['prenom'], $encorePresent ? 'enregistré (étape 2)' : 'cessation (étape 3)', $fmt(min($f['mois'])), $fmt(max($f['mois']))];
 
@@ -98,8 +96,8 @@ class CreerTravailleursDepuisVariables extends Command
                 $t = new Travailleur();
                 $t->matricule = $matricule;
                 $t->nom = $f['nom'];
-                $t->prenom = $prenom;
-                $t->prenom_suite = $suite !== '' ? $suite : null;
+                $t->prenom = $f['prenom'];
+                $t->prenom_suite = null;
                 $t->etapeid = $etape;
                 $t->statutid = 2;
                 $t->type_employer = 2;
