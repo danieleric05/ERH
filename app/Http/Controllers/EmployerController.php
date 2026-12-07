@@ -1054,7 +1054,7 @@ class EmployerController extends Controller
         } else {
             $departements = Departement::where('id', $travailleur->departementid)->first();
             $unites = Unites::where('id', $travailleur->uniteid)->first();
-            $pays = Pays::where('id', $travailleur->paysid)->first();
+            $pays = Pays::where('id', $travailleur->nationaliteid)->first();
             $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
             if ($request->has('download')) {
@@ -1073,7 +1073,7 @@ class EmployerController extends Controller
         } else {
             $departements = Departement::where('id', $travailleur->departementid)->first();
             $unites = Unites::where('id', $travailleur->uniteid)->first();
-            $pays = Pays::where('id', $travailleur->paysid)->first();
+            $pays = Pays::where('id', $travailleur->nationaliteid)->first();
             $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
             if ($request->has('download')) {
@@ -1092,7 +1092,7 @@ class EmployerController extends Controller
         } else {
             $departements = Departement::where('id', $travailleur->departementid)->first();
             $unites = Unites::where('id', $travailleur->uniteid)->first();
-            $pays = Pays::where('id', $travailleur->paysid)->first();
+            $pays = Pays::where('id', $travailleur->nationaliteid)->first();
             $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
             if ($request->has('download')) {
@@ -1109,7 +1109,7 @@ class EmployerController extends Controller
 
         $departements = Departement::where('id', $travailleur->departementid)->first();
         $unites = Unites::where('id', $travailleur->uniteid)->first();
-        $pays = Pays::where('id', $travailleur->paysid)->first();
+        $pays = Pays::where('id', $travailleur->nationaliteid)->first();
         $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
         if ($request->has('download')) {
@@ -1129,7 +1129,7 @@ class EmployerController extends Controller
 
             $departements = Departement::where('id', $travailleur->departementid)->first();
             $unites = Unites::where('id', $travailleur->uniteid)->first();
-            $pays = Pays::where('id', $travailleur->paysid)->first();
+            $pays = Pays::where('id', $travailleur->nationaliteid)->first();
             $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
             if ($request->has('download')) {
@@ -1149,7 +1149,7 @@ class EmployerController extends Controller
 
         $departements = Departement::where('id', $travailleur->departementid)->first();
         $unites = Unites::where('id', $travailleur->uniteid)->first();
-        $pays = Pays::where('id', $travailleur->paysid)->first();
+        $pays = Pays::where('id', $travailleur->nationaliteid)->first();
         $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
         if ($request->has('download')) {
@@ -1188,7 +1188,7 @@ class EmployerController extends Controller
 
         $departements = Departement::where('id', $travailleur->departementid)->first();
         $unites = Unites::where('id', $travailleur->uniteid)->first();
-        $pays = Pays::where('id', $travailleur->paysid)->first();
+        $pays = Pays::where('id', $travailleur->nationaliteid)->first();
         $equipes = Equipes::where('id', $travailleur->equipeid)->first();
         $id = $idsanc;
 
@@ -1208,7 +1208,7 @@ class EmployerController extends Controller
 
         $departements = Departement::where('id', $travailleur->departementid)->first();
         $unites = Unites::where('id', $travailleur->uniteid)->first();
-        $pays = Pays::where('id', $travailleur->paysid)->first();
+        $pays = Pays::where('id', $travailleur->nationaliteid)->first();
         $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
         if ($request->has('download')) {
@@ -1303,7 +1303,7 @@ class EmployerController extends Controller
 
             $departements = Departement::where('id', $travailleur->departementid)->first();
             $unites = Unites::where('id', $travailleur->uniteid)->first();
-            $pays = Pays::where('id', $travailleur->paysid)->first();
+            $pays = Pays::where('id', $travailleur->nationaliteid)->first();
             $equipes = Equipes::where('id', $travailleur->equipeid)->first();
 
             if ($request->has('download')) {

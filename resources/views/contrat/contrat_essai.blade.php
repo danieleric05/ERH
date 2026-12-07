@@ -87,7 +87,7 @@
     $nomComplet = trim(strtoupper($travailleur->nom ?? '') . ' ' . strtoupper($travailleur->prenoms_complets));
     $fonction = $travailleur->fonction_entrepriseid ? (\App\Fonction::where('id', $travailleur->fonction_entrepriseid)->first()?->label ?? '') : '';
     $commune = $travailleur->communeid ? (\App\Commune::where('id', $travailleur->communeid)->first()?->label ?? '') : '';
-    $nationalite = $travailleur->nationaliteid ? (\App\Pays::where('id', $travailleur->nationaliteid)->value('nationalite') ?? 'IVOIRIENNE') : 'IVOIRIENNE';
+    $nationalite = \App\Pays::where('id', $travailleur->nationaliteid)->value('nationalite');
 
     $primePhrase = $travailleur->prime_transport
         ? ' Une indemnité forfaitaire mensuelle de <span class="bold">' . number_format($travailleur->prime_transport, 0, ',', ' ') . ' F</span> CFA vous sera versée au titre des divers frais y compris le transport.'
