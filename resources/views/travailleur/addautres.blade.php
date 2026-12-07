@@ -136,10 +136,12 @@
                         class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-accent bg-white">
                         <option value="">-SÉLECTIONNER-</option>
                         @foreach($data_pays as $pays)
-                            <option value="{{ $pays->id }}">{{ $pays->label }}</option>
+                            <option value="{{ $pays->id }}" data-nationalite="{{ $pays->nationalite }}">{{ $pays->label }}</option>
                         @endforeach
                     </select>
                 </div>
+
+                @include('travailleur._nationalite')
 
             </div>
 

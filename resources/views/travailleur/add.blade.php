@@ -139,10 +139,12 @@
                         data-placeholder="-SÉLECTIONNER-">
                         <option value=""></option>
                         @foreach($data_pays as $pays)
-                            <option value="{{ $pays->id }}">{{ $pays->label }}</option>
+                            <option value="{{ $pays->id }}" data-nationalite="{{ $pays->nationalite }}">{{ $pays->label }}</option>
                         @endforeach
                     </select>
                 </div>
+
+                @include('travailleur._nationalite')
 
                 <!-- Type Contrat -->
                 <div>

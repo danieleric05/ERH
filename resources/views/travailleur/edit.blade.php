@@ -249,10 +249,12 @@
                             data-placeholder="-SÉLECTIONNER-">
                             <option value=""></option>
                             @foreach($pays as $pay)
-                                <option @if($edit->nationaliteid == $pay->id) selected @endif value="{{ $pay->id }}">{{ $pay->label }}</option>
+                                <option @if($edit->nationaliteid == $pay->id) selected @endif value="{{ $pay->id }}" data-nationalite="{{ $pay->nationalite }}">{{ $pay->label }}</option>
                             @endforeach
                         </select>
                     </div>
+
+                    @include('travailleur._nationalite')
                 </div>
             </div>
 
